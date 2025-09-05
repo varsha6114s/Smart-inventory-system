@@ -5,11 +5,12 @@ import { calculateDashboardMetrics, generateLowStockAlerts, formatCurrency } fro
 import { ProductManagement } from '../components/ProductManagement';
 import { InventoryDashboard } from '../components/InventoryDashboard';
 import { OrderManagement } from '../components/OrderManagement';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
-import { Alert as AlertComponent, AlertDescription } from './ui/alert';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from './ui/tabs';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Badge } from '../components/ui/badge';
+import { Alert as AlertComponent, AlertDescription } from '../components/ui/alert';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '../components/ui/tabs';
+import { Toaster } from '../components/ui/sonner';
 import { 
   Package, 
   ShoppingCart, 
@@ -219,8 +220,9 @@ export default function Index() {
 
   const unreadAlertsList = alerts.filter(alert => !alert.isRead);
 
-  return (
+    return (
     <div className="min-h-screen bg-gray-50">
+      <Toaster />
       {/* Header */}
       <header className="bg-white border-b">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -476,6 +478,6 @@ export default function Index() {
           </TabsContent>
         </Tabs>
       </main>
-    </div>
-  );
+      </div>
+    );
 }
