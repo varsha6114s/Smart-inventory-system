@@ -1,4 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import MinimalTest from './MinimalTest.tsx';
+import Index from './pages/Index.tsx';
+import './index.css';
 
-createRoot(document.getElementById('root')!).render(<MinimalTest />);
+createRoot(document.getElementById('root')!).render(<Index />);
